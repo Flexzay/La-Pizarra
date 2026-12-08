@@ -12,7 +12,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ? $title . ' · ' : '' }}GolStats — estadísticas y probabilidades de fútbol</title>
+    <title>{{ $title ? $title . ' · ' : '' }}La Pizarra — estadísticas y probabilidades de fútbol</title>
     <meta name="description" content="Resultados, estadísticas y probabilidades de fútbol gratis: 1X2, más/menos goles, ambos marcan y cuotas justas.">
     <script>
         // Modo oscuro: se aplica antes de pintar para que no "parpadee"
@@ -47,7 +47,7 @@
                     <x-icon name="ball" class="size-[18px]" />
                 </span>
                 <span class="leading-tight">
-                    <span class="block font-semibold tracking-tight">GolStats</span>
+                    <span class="block font-semibold tracking-tight">La Pizarra</span>
                     <span class="hidden text-[11px] whitespace-nowrap text-zinc-500 dark:text-zinc-400 sm:block md:hidden xl:block">Estadísticas y probabilidades</span>
                 </span>
             </a>
@@ -93,7 +93,7 @@
                     Si apuestas, hazlo con responsabilidad y solo con dinero que puedas perder. +18.
                 </p>
                 <p>
-                    © {{ date('Y') }} GolStats · Desarrollado por
+                    © {{ date('Y') }} La Pizarra · Desarrollado por
                     <span class="font-medium text-zinc-700 dark:text-zinc-200">Ricardo Rivera</span>
                 </p>
             </div>

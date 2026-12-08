@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-2xl">
         <h1 class="text-2xl font-semibold tracking-tight">Cómo funciona</h1>
         <p class="mt-2 text-zinc-600 dark:text-zinc-400">
-            GolStats calcula las probabilidades con un modelo estadístico público y muestra cuánto acierta.
+            La Pizarra calcula las probabilidades con un modelo estadístico público y muestra cuánto acierta.
             No vendemos pronósticos ni escondemos los fallos.
         </p>
 

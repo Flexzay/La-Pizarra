@@ -8,7 +8,7 @@
     };
     $pickProb = fn ($f) => max($f->prediction->home_win, $f->prediction->draw, $f->prediction->away_win);
     $compare = [
-        ['GolStats (el modelo)', $winner, 'bg-emerald-500'],
+        ['La Pizarra (el modelo)', $winner, 'bg-emerald-500'],
         ['Apostar siempre al local', $alwaysHome, 'bg-zinc-400 dark:bg-zinc-500'],
         ['Elegir al azar', 1 / 3, 'bg-zinc-300 dark:bg-zinc-700'],
     ];

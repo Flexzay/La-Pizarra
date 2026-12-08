@@ -1,4 +1,4 @@
-# ⚽ GolStats
+# ⚽ La Pizarra
 
 Web de **estadísticas y probabilidades de fútbol**, gratis y transparente. Para cada partido calcula la probabilidad de cada resultado, los mercados de goles con líneas .5 (como las casas de apuestas) y la cuota justa. Además muestra públicamente **qué tanto acierta el modelo**.
 
@@ -40,8 +40,8 @@ Cada pronóstico usa **solo partidos jugados antes** de ese encuentro, para que 
 Requisitos: PHP 8.3+, Composer, Node.js y MySQL (por ejemplo con Laragon).
 
 ```bash
-git clone <url-del-repositorio> golstats
-cd golstats
+git clone <url-del-repositorio> la-pizarra
+cd la-pizarra
 composer install
 npm install && npm run build
 cp .env.example .env

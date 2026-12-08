@@ -12,3 +12,10 @@
         </a>
     @endforeach
 </nav>
+<script>
+    // En el celular las pestañas se desplazan de lado: centra la activa para que se vea
+    (nav => {
+        const el = nav.querySelector('[aria-current]');
+        if (el) nav.scrollLeft = el.offsetLeft - (nav.clientWidth - el.clientWidth) / 2;
+    })(document.currentScript.previousElementSibling);
+</script>

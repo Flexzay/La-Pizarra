@@ -20,6 +20,10 @@
         'star' => '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
         'logout' => '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>',
         'user' => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+        'list' => '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+        'shirt' => '<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/>',
+        'arrow-up' => '<path d="M12 19V5m-6 6 6-6 6 6"/>',
+        'arrow-down' => '<path d="M12 5v14m6-6-6 6-6-6"/>',
     ];
 @endphp
 <svg {{ $attributes->merge(['class' => 'size-5']) }} viewBox="0 0 24 24" fill="{{ $fill }}" stroke="currentColor"

@@ -11,6 +11,9 @@ return [
         'leagues' => array_values(array_filter(explode(',', (string) env('API_FOOTBALL_LEAGUES', '39,140')))),
         // Temporada (año de inicio). Vacío = se calcula sola
         'season' => env('API_FOOTBALL_SEASON'),
+        // Al abrir un partido sin detalle (goles, alineaciones) se descarga solo si hoy
+        // se han usado menos de estas peticiones. El plan gratis permite 100 al día.
+        'details_budget' => (int) env('API_FOOTBALL_DETAILS_BUDGET', 90),
     ],
 
     // Parámetros del modelo de Poisson

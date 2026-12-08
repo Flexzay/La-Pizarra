@@ -65,7 +65,7 @@ Para probar sin clave de API puedes cargar datos de ejemplo con equipos inventad
 |---|---|
 | `php artisan football:sync --days=3` | Actualiza los partidos de los próximos días |
 | `php artisan football:sync --live` | Actualiza los partidos en vivo |
-| `php artisan football:sync --days=1 --stats=10` | Descarga estadísticas de 10 partidos terminados |
+| `php artisan football:details 10` | Descarga goles, tarjetas, cambios, alineaciones y estadísticas de 10 partidos terminados |
 | `php artisan predictions:compute` | Recalcula los pronósticos |
 | `php artisan schedule:work` | Ejecuta las tareas automáticas |
 

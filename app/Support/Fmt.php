@@ -26,4 +26,22 @@ class Fmt
     {
         return number_format($line, 1);
     }
+
+    /** Minuto de una incidencia: ['minute' => 45, 'extra' => 2] -> "45+2'" */
+    public static function minute(array $event): string
+    {
+        return $event['minute'] . ($event['extra'] ? '+' . $event['extra'] : '') . "'";
+    }
+
+    /** "Cole Palmer" -> "C. Palmer"; "L. Colwill" se queda igual */
+    public static function shortName(string $name): string
+    {
+        $parts = preg_split('/\s+/', trim($name));
+
+        if (count($parts) < 2 || str_ends_with($parts[0], '.')) {
+            return $name;
+        }
+
+        return mb_substr($parts[0], 0, 1) . '. ' . implode(' ', array_slice($parts, 1));
+    }
 }

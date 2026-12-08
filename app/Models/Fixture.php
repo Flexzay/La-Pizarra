@@ -19,7 +19,12 @@ class Fixture extends Model
 
     protected function casts(): array
     {
-        return ['kickoff_at' => 'datetime'];
+        return [
+            'kickoff_at' => 'datetime',
+            'details_synced_at' => 'datetime',
+            'events' => 'array',
+            'lineups' => 'array',
+        ];
     }
 
     public function league(): BelongsTo

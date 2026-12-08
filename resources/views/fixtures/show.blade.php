@@ -43,6 +43,7 @@
                 <span class="flex items-center gap-1.5 text-[11px] text-zinc-400">Visitante <x-favorite-button :team="$away" class="scale-90" /></span>
             </div>
         </div>
+        <x-match.scorers :events="$f->events ?? []" class="mt-4" />
         @if($p)
             <x-prob-bar :prediction="$p" big :labels="['Gana ' . $home->initials(), 'Empate', 'Gana ' . $away->initials()]" class="mx-auto mt-6 max-w-md" />
         @endif
@@ -83,6 +84,31 @@
         @else
             <x-empty-state icon="target">Todavía no hay suficientes partidos jugados en esta liga para pronosticar este encuentro.</x-empty-state>
         @endif
+
+    @elseif($tab === 'partido')
+        <x-card title="Incidencias" subtitle="Goles, tarjetas y cambios minuto a minuto">
+            <div class="mb-3 grid grid-cols-[1fr_3.25rem_1fr] gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                <span class="text-right">{{ $home->name }}</span>
+                <span></span>
+                <span>{{ $away->name }}</span>
+            </div>
+            <x-match.timeline :fixture="$f" />
+        </x-card>
+
+    @elseif($tab === 'alineaciones')
+        <div class="grid gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            <div>
+                <x-match.pitch :fixture="$f" />
+                <p class="mt-2 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                    El número en el recuadro es la calificación del jugador (de 1 a 10): verde 7.5 o más, gris normal, naranja bajo 6.5.
+                    <x-icon name="arrow-down" class="inline size-3" /> = minuto en que salió.
+                </p>
+            </div>
+            <div class="space-y-3">
+                <x-match.bench :team="$home" :lineup="$f->lineups['home']" :events="$f->events ?? []" tone="home" />
+                <x-match.bench :team="$away" :lineup="$f->lineups['away']" :events="$f->events ?? []" tone="away" />
+            </div>
+        </div>
 
     @elseif($tab === 'goles')
         @if($p)

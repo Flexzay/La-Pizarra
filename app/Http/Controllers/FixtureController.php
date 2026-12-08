@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Fixture;
 use App\Models\League;
+use App\Services\FixtureDetails;
 use App\Services\MatchInsights;
 use App\Services\TeamStats;
 use Illuminate\Http\Request;
@@ -52,17 +53,24 @@ class FixtureController extends Controller
         ]);
     }
 
-    public function show(Request $request, Fixture $fixture, TeamStats $stats)
+    public function show(Request $request, Fixture $fixture, TeamStats $stats, FixtureDetails $details)
     {
+        // Si el partido ya empezó y no tenemos goleadores ni alineaciones, se descargan ahora (1 petición)
+        $details->ensure($fixture);
+
         $fixture->load(['league', 'homeTeam', 'awayTeam', 'prediction', 'stats']);
         $before = $fixture->kickoff_at;
 
-        $tabs = [
+        $hasLineups = isset($fixture->lineups['home']['xi'], $fixture->lineups['away']['xi']);
+
+        $tabs = array_filter([
             'resumen' => ['Resumen', 'target'],
-            'goles' => ['Goles', 'ball'],
+            'partido' => ! empty($fixture->events) ? ['Incidencias', 'list'] : null,
+            'alineaciones' => $hasLineups ? ['Alineaciones', 'shirt'] : null,
+            'goles' => ['Pronóstico de goles', 'ball'],
             'equipos' => ['Equipos', 'users'],
             'historial' => ['Historial', 'clock'],
-        ];
+        ]);
         $tab = array_key_exists($request->query('tab'), $tabs) ? $request->query('tab') : 'resumen';
 
         return view('fixtures.show', [

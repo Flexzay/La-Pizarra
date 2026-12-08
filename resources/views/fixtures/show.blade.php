@@ -71,6 +71,19 @@
                 </div>
             </div>
 
+            @if($odds->isNotEmpty())
+                <x-card title="Cuotas de las casas" subtitle="La mejor cuota de cada apuesta vs la cuota justa" class="mt-4">
+                    <x-odds-table :rows="$odds" />
+                    <p class="mt-3 text-[11px] text-zinc-400">En verde, las apuestas con valor: la casa paga al menos un {{ round(\App\Services\ValueBets::MIN_EDGE * 100) }}% más de lo justo.</p>
+                </x-card>
+            @endif
+
+            <x-card title="¿La cuota de tu casa tiene valor?" class="mt-4"
+                    :subtitle="$f->isFinished() ? 'Este partido ya se jugó: sirve de ejemplo' : null">
+                <x-value-calculator :markets="$valueMarkets" :min-edge="\App\Services\ValueBets::MIN_EDGE" />
+                <a href="{{ route('value.index') }}" class="mt-3 inline-block text-xs font-medium text-emerald-600 hover:underline dark:text-emerald-400">¿Qué es una apuesta con valor? →</a>
+            </x-card>
+
             <x-card title="Resultado final y doble oportunidad" class="mt-4">
                 <div class="grid grid-cols-3 gap-2">
                     @foreach(['1' => 'Gana ' . $home->initials(), 'X' => 'Empate', '2' => 'Gana ' . $away->initials()] as $key => $label)
@@ -147,6 +160,49 @@
             <x-empty-state icon="ball">Sin pronóstico de goles para este partido.</x-empty-state>
         @endif
 
+    @elseif($tab === 'corners' && $setPieces)
+        @php
+            $c = $setPieces['corners'];
+            $y = $setPieces['cards'];
+            $hs = $f->stats->firstWhere('team_id', $f->home_team_id);
+            $as = $f->stats->firstWhere('team_id', $f->away_team_id);
+        @endphp
+        <p class="mb-4 rounded-xl bg-zinc-100 px-4 py-3 text-sm text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
+            Calculado con los últimos {{ $setPieces['sample'] }}+ partidos de cada equipo que tienen estadísticas: cuántos corners y tarjetas
+            saca cada uno y cuántos le saca al rival. En verde, lo que tiene 65% o más.
+            @if($f->isFinished() && $hs && $as)
+                <br><b class="text-zinc-900 dark:text-zinc-100">Lo que pasó:</b>
+                {{ (int) $hs->corners + (int) $as->corners }} corners ({{ (int) $hs->corners }}–{{ (int) $as->corners }}) y
+                {{ (int) $hs->yellow_cards + (int) $hs->red_cards + (int) $as->yellow_cards + (int) $as->red_cards }} tarjetas.
+            @endif
+        </p>
+
+        <div class="grid gap-3 lg:grid-cols-2">
+            <x-card title="Corners del partido" :subtitle="'Se esperan ' . Fmt::dec($c['home'] + $c['away']) . ' corners'">
+                <x-ou-table :rows="$c['total']" unit="corners" />
+            </x-card>
+
+            <x-card title="Tarjetas del partido" :subtitle="'Se esperan ' . Fmt::dec($y['home'] + $y['away']) . ' tarjetas'">
+                <x-ou-table :rows="$y['total']" unit="tarjetas" />
+            </x-card>
+
+            @foreach([['¿Quién saca más corners?', $c], ['¿Quién recibe más tarjetas?', $y]] as [$title, $m])
+                <x-card :title="$title">
+                    <div class="grid grid-cols-3 gap-2">
+                        <x-stat-tile :label="$home->name" :value="Fmt::pct($m['more']['home'])" :hint="'Espera ' . Fmt::dec($m['home'])" :highlight="$m['more']['home'] >= 0.65" />
+                        <x-stat-tile label="Igual" :value="Fmt::pct($m['more']['equal'])" />
+                        <x-stat-tile :label="$away->name" :value="Fmt::pct($m['more']['away'])" :hint="'Espera ' . Fmt::dec($m['away'])" :highlight="$m['more']['away'] >= 0.65" />
+                    </div>
+                </x-card>
+            @endforeach
+
+            @foreach([[$home, $c['home_lines'], $c['home']], [$away, $c['away_lines'], $c['away']]] as [$team, $rows, $exp])
+                <x-card :title="'Corners de ' . $team->name" :subtitle="'Se esperan ' . Fmt::dec($exp)">
+                    <x-ou-table :rows="$rows" unit="corners" />
+                </x-card>
+            @endforeach
+        </div>
+
     @elseif($tab === 'equipos')
         <div class="grid gap-3 lg:grid-cols-2">
             <x-card title="Forma reciente" subtitle="Últimos 5 partidos, del más viejo al más nuevo">
@@ -160,6 +216,14 @@
                 @endforeach
                 <p class="mt-3 text-[11px] text-zinc-400">G = ganó · E = empató · P = perdió</p>
             </x-card>
+
+            @if($homeSplit || $awaySplit)
+                <x-card title="Local vs. visitante" subtitle="Últimos 10 en casa y 10 de visita" class="lg:col-span-2">
+                    <x-home-away :left="$homeSplit" :right="$awaySplit"
+                                 :left-label="$home->name . ' en casa'" :right-label="$away->name . ' de visita'" />
+                    <p class="mt-3 text-[11px] text-zinc-400">Cada equipo en la condición en la que juega este partido. En negrita, quién está mejor.</p>
+                </x-card>
+            @endif
 
             @if($homeAvg && $awayAvg)
                 <x-card title="Promedios por partido" :subtitle="'Últimos ' . max($homeAvg['games'], $awayAvg['games']) . ' partidos'">

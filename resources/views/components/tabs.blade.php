@@ -1,6 +1,6 @@
 {{-- Pestañas con navegación real (cada una es su propia dirección: ?tab=goles) --}}
 @props(['tabs', 'active', 'param' => 'tab'])
-<nav {{ $attributes->class('flex gap-1 overflow-x-auto rounded-xl border border-zinc-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-900') }} aria-label="Secciones">
+<nav {{ $attributes->class('flex gap-1 overflow-x-auto [scrollbar-width:none] rounded-xl border border-zinc-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-900') }} aria-label="Secciones">
     @foreach($tabs as $key => [$label, $icon])
         <a href="{{ request()->fullUrlWithQuery([$param => $key]) }}" @if($active === $key) aria-current="page" @endif
            @class([

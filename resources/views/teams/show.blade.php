@@ -38,6 +38,13 @@
         </div>
     @endif
 
+    @if($split['home'] || $split['away'])
+        <x-card title="Local vs. visitante" subtitle="Toda la temporada, en todas las competiciones" class="mb-3">
+            <x-home-away :left="$split['home']" :right="$split['away']" left-label="En casa" right-label="De visita" />
+            <p class="mt-3 text-[11px] text-zinc-400">En negrita, dónde le va mejor.</p>
+        </x-card>
+    @endif
+
     @if(count($goalsChart) >= 3)
         <x-card title="Goles partido a partido" :subtitle="'Últimos ' . count($goalsChart) . ' partidos'" class="mb-3">
             <x-chart.goals-bars :games="$goalsChart" />

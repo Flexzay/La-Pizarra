@@ -39,6 +39,43 @@ class TeamStats
         ];
     }
 
+    /**
+     * Rendimiento solo de local ('home') o solo de visitante ('away') en los últimos N partidos de ese tipo.
+     * Incluye corners y tarjetas cuando hay estadísticas descargadas.
+     */
+    public function split(int $teamId, Carbon $before, string $side, int $n = 10): ?array
+    {
+        $games = Fixture::with('stats')
+            ->finished()
+            ->where('kickoff_at', '<', $before)
+            ->where($side === 'home' ? 'home_team_id' : 'away_team_id', $teamId)
+            ->orderByDesc('kickoff_at')
+            ->limit($n)
+            ->get();
+
+        if ($games->isEmpty()) {
+            return null;
+        }
+
+        $count = $games->count();
+        $letters = $games->map(fn (Fixture $f) => $f->letterFor($teamId));
+        $own = $games->map(fn (Fixture $f) => $f->stats->firstWhere('team_id', $teamId))->filter();
+
+        return [
+            'games' => $count,
+            'won' => $letters->filter(fn ($l) => $l === 'G')->count(),
+            'drawn' => $letters->filter(fn ($l) => $l === 'E')->count(),
+            'lost' => $letters->filter(fn ($l) => $l === 'P')->count(),
+            'ppg' => ($letters->filter(fn ($l) => $l === 'G')->count() * 3 + $letters->filter(fn ($l) => $l === 'E')->count()) / $count,
+            'goals_for' => $games->avg(fn (Fixture $f) => $f->goalsFor($teamId)),
+            'goals_against' => $games->avg(fn (Fixture $f) => $f->goalsAgainst($teamId)),
+            'over_2_5' => $games->filter(fn (Fixture $f) => $f->home_goals + $f->away_goals >= 3)->count() / $count,
+            'btts' => $games->filter(fn (Fixture $f) => $f->home_goals > 0 && $f->away_goals > 0)->count() / $count,
+            'clean_sheets' => $games->filter(fn (Fixture $f) => $f->goalsAgainst($teamId) === 0)->count() / $count,
+            'corners' => $own->isEmpty() ? null : $own->avg('corners'),
+        ];
+    }
+
     /** Últimos enfrentamientos directos entre dos equipos */
     public function headToHead(int $teamA, int $teamB, Carbon $before, int $n = 5): Collection
     {

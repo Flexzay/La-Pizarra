@@ -3,6 +3,7 @@
     $nav = [
         ['fixtures.index', 'Partidos', 'ball', 'fixtures.*'],
         ['leagues.index', 'Ligas', 'trophy', 'leagues.*'],
+        ['value.index', 'Valor', 'coins', 'value.*'],
         ['accuracy', 'Aciertos', 'chart', 'accuracy'],
         ['about', 'Cómo funciona', 'info', 'about'],
     ];
@@ -110,7 +111,7 @@
         $mobileNav = $nav;
         array_splice($mobileNav, 2, 0, [['favorites.index', 'Favoritos', 'star', 'favorites.*']]);
     @endphp
-    <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-zinc-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95 md:hidden">
+    <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-zinc-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95 md:hidden">
         @foreach($mobileNav as [$route, $label, $icon, $pattern])
             <x-nav-link mobile :href="route($route)" :icon="$icon" :active="request()->routeIs($pattern)">
                 {{ $label === 'Cómo funciona' ? 'Info' : $label }}

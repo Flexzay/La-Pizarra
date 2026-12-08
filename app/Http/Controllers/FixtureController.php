@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Fixture;
 use App\Models\League;
+use App\Services\CornersCards;
 use App\Services\FixtureDetails;
 use App\Services\MatchInsights;
 use App\Services\TeamStats;
+use App\Services\ValueBets;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
@@ -53,7 +55,7 @@ class FixtureController extends Controller
         ]);
     }
 
-    public function show(Request $request, Fixture $fixture, TeamStats $stats, FixtureDetails $details)
+    public function show(Request $request, Fixture $fixture, TeamStats $stats, FixtureDetails $details, CornersCards $cornersCards, ValueBets $value)
     {
         // Si el partido ya empezó y no tenemos goleadores ni alineaciones, se descargan ahora (1 petición)
         $details->ensure($fixture);
@@ -62,12 +64,14 @@ class FixtureController extends Controller
         $before = $fixture->kickoff_at;
 
         $hasLineups = isset($fixture->lineups['home']['xi'], $fixture->lineups['away']['xi']);
+        $setPieces = $cornersCards->for($fixture);
 
         $tabs = array_filter([
             'resumen' => ['Resumen', 'target'],
             'partido' => ! empty($fixture->events) ? ['Incidencias', 'list'] : null,
             'alineaciones' => $hasLineups ? ['Alineaciones', 'shirt'] : null,
             'goles' => ['Pronóstico de goles', 'ball'],
+            'corners' => $setPieces ? ['Corners y tarjetas', 'flag'] : null,
             'equipos' => ['Equipos', 'users'],
             'historial' => ['Historial', 'clock'],
         ]);
@@ -78,10 +82,16 @@ class FixtureController extends Controller
             'tabs' => $tabs,
             'tab' => $tab,
             'insights' => MatchInsights::for($fixture),
+            'setPieces' => $setPieces,
+            'valueMarkets' => $value->markets($fixture),
+            'odds' => $value->compare($fixture),
             'homeForm' => $stats->form($fixture->home_team_id, $before),
             'awayForm' => $stats->form($fixture->away_team_id, $before),
             'homeAvg' => $stats->averages($fixture->home_team_id, $before),
             'awayAvg' => $stats->averages($fixture->away_team_id, $before),
+            // El local jugando en casa vs el visitante jugando fuera (últimos 10 de cada uno)
+            'homeSplit' => $stats->split($fixture->home_team_id, $before, 'home'),
+            'awaySplit' => $stats->split($fixture->away_team_id, $before, 'away'),
             'h2h' => $stats->headToHead($fixture->home_team_id, $fixture->away_team_id, $before),
         ]);
     }

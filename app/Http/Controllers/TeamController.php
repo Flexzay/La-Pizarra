@@ -24,7 +24,7 @@ class TeamController extends Controller
         $mainLeagueId = $finished->countBy('league_id')->sortDesc()->keys()->first();
         $league = $finished->firstWhere('league_id', $mainLeagueId)?->league
             ?? League::find(Fixture::where($played)->value('league_id'));
-        $row = $league ? $standings->forLeague($league)->firstWhere('team.id', $team->id) : null;
+        $row = $league ? $standings->rowFor($league, $team->id) : null;
 
         return view('teams.show', [
             'team' => $team,
@@ -40,6 +40,10 @@ class TeamController extends Controller
                 number_format($l, 1) => $last20->filter(fn ($f) => $f->home_goals + $f->away_goals > $l)->count() / $n,
             ]),
             'sample' => $last20->count(),
+            'split' => [
+                'home' => $stats->split($team->id, now(), 'home', 19),
+                'away' => $stats->split($team->id, now(), 'away', 19),
+            ],
             'goalsChart' => $finished->take(15)->reverse()->values()->map(fn (Fixture $f) => [
                 'for' => $f->goalsFor($team->id),
                 'against' => $f->goalsAgainst($team->id),

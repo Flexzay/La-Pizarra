@@ -6,15 +6,21 @@ Web de **estadísticas y probabilidades de fútbol**, gratis y transparente. Par
 
 ## Funcionalidades
 
+- **7 ligas**: Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Primera A de Colombia y Champions League.
 - **Partidos** por fecha y liga, con probabilidades 1X2 y mercados destacados en cada tarjeta.
 - **Detalle del partido** con pestañas:
-  - **Resumen**: el pronóstico explicado en palabras simples. Si el partido ya se jugó, cada pronóstico dice si acertó o falló.
-  - **Goles**: más/menos 0.5 a 4.5 goles, goles por equipo, ambos marcan y marcadores más probables.
-  - **Equipos**: forma reciente y promedios (goles, tiros, corners, tarjetas).
+  - **Resumen**: el pronóstico explicado en palabras simples, cuotas de las casas y calculadora de valor.
+  - **Incidencias**: goles, asistencias, tarjetas, cambios y VAR minuto a minuto.
+  - **Alineaciones**: cancha con la formación, fotos, calificación de cada jugador, suplentes y DT.
+  - **Pronóstico de goles**: más/menos 0.5 a 4.5, goles por equipo, ambos marcan y marcadores más probables.
+  - **Corners y tarjetas**: más/menos con líneas .5 y quién saca más.
+  - **Equipos**: forma, promedios y local vs. visitante.
   - **Historial**: enfrentamientos directos.
-- **Ligas**: tabla de posiciones calculada, tendencias de goles y resultados.
-- **Equipos**: forma, promedios y con qué frecuencia sus partidos superan cada línea de goles.
-- **Aciertos**: comparación honesta del modelo contra apostar siempre al local y contra elegir al azar.
+- **Value bets**: compara la mejor cuota de las casas con la cuota justa y marca las apuestas con valor. Incluye una calculadora.
+- **Ligas**: tabla oficial con zonas (Champions, descenso...), fases y cuadrangulares, goleadores, asistidores y mejores de local y de visitante.
+- **Equipos**: forma, local vs. visitante, gráfica de goles partido a partido.
+- **Jugadores**: ficha con foto, goles, asistencias, calificación por competición y últimos partidos.
+- **Aciertos**: comparación honesta del modelo, evolución mes a mes y calibración de sus porcentajes.
 - **Usuarios y favoritos**: registro, inicio de sesión, equipos favoritos y filtro "Mis equipos".
 - **Buscador** de equipos y ligas.
 - **Modo claro y oscuro**, diseño adaptado al celular con barra de navegación inferior.
@@ -66,6 +72,9 @@ Para probar sin clave de API puedes cargar datos de ejemplo con equipos inventad
 | `php artisan football:sync --days=3` | Actualiza los partidos de los próximos días |
 | `php artisan football:sync --live` | Actualiza los partidos en vivo |
 | `php artisan football:details 10` | Descarga goles, tarjetas, cambios, alineaciones y estadísticas de 10 partidos terminados |
+| `php artisan football:standings` | Descarga la tabla oficial de cada liga (con fases y grupos) |
+| `php artisan football:players` | Descarga goleadores y asistidores de cada liga |
+| `php artisan football:odds` | Descarga las cuotas de las casas para los próximos partidos |
 | `php artisan predictions:compute` | Recalcula los pronósticos |
 | `php artisan schedule:work` | Ejecuta las tareas automáticas |
 

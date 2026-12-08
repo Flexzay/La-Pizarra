@@ -1,5 +1,18 @@
-{{-- Tabla de posiciones. highlight: ids de equipos a resaltar --}}
+{{--
+    Tabla de posiciones. highlight: ids de equipos a resaltar.
+    Si las filas traen 'zone' (Champions, descenso...), se marca con una raya de color y se explica abajo.
+--}}
 @props(['rows', 'highlight' => []])
+@php
+    $tones = [
+        'up' => 'bg-emerald-600',
+        'mid' => 'bg-sky-600',
+        'low' => 'bg-violet-500',
+        'warn' => 'bg-amber-500',
+        'down' => 'bg-red-600',
+    ];
+    $zones = collect($rows)->pluck('zone')->filter()->unique('label')->values();
+@endphp
 <div class="overflow-x-auto">
     <table class="w-full text-sm tabular-nums">
         <thead>
@@ -18,11 +31,17 @@
         </thead>
         <tbody>
             @foreach($rows as $r)
+                @php $zone = $r['zone'] ?? null; @endphp
                 <tr @class([
                     'border-t border-zinc-100 dark:border-zinc-800',
                     'bg-emerald-50/60 dark:bg-emerald-500/5' => in_array($r['team']->id, $highlight),
                 ])>
-                    <td class="px-3 py-2 text-zinc-500 dark:text-zinc-400">{{ $r['position'] }}</td>
+                    <td class="relative px-3 py-2 text-zinc-500 dark:text-zinc-400">
+                        @if($zone)
+                            <span class="absolute inset-y-1 left-0 w-1 rounded-r {{ $tones[$zone['tone']] }}" title="{{ $zone['label'] }}"></span>
+                        @endif
+                        {{ $r['position'] }}
+                    </td>
                     <td class="py-2">
                         <a href="{{ route('teams.show', $r['team']) }}" class="flex items-center gap-2 hover:underline">
                             <x-team-badge :team="$r['team']" size="sm" />
@@ -42,3 +61,10 @@
         </tbody>
     </table>
 </div>
+@if($zones->isNotEmpty())
+    <ul class="flex flex-wrap gap-x-4 gap-y-1 border-t border-zinc-100 px-5 pt-3 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+        @foreach($zones as $z)
+            <li class="flex items-center gap-1.5"><span class="h-3 w-1 rounded {{ $tones[$z['tone']] }}"></span>{{ $z['label'] }}</li>
+        @endforeach
+    </ul>
+@endif

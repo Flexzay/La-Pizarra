@@ -24,11 +24,46 @@
     @endif
 
     <div class="grid gap-3 lg:grid-cols-3">
-        <x-card title="Tabla de posiciones" class="lg:col-span-2" :padded="false">
-            <div class="pb-2">
-                <x-standings-table :rows="$table" :highlight="auth()->user()?->favoriteTeamIds() ?? []" />
-            </div>
-        </x-card>
+        <div class="space-y-3 lg:col-span-2">
+            @if(count($phases) > 1)
+                <x-tabs :tabs="$phases" :active="$phase" param="fase" />
+            @endif
+
+            <x-card :title="count($phases) > 1 ? 'Tabla · ' . $phases[$phase][0] : 'Tabla de posiciones'" :padded="false">
+                <div class="pb-3">
+                    <x-standings-table :rows="$table" :highlight="auth()->user()?->favoriteTeamIds() ?? []" />
+                </div>
+            </x-card>
+
+            @if($scorers->isNotEmpty() || $assisters->isNotEmpty())
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <x-card title="Goleadores" :padded="false">
+                        <div class="px-5 pb-3"><x-player-ranking :rows="$scorers" column="goals" unit="goles" /></div>
+                    </x-card>
+                    <x-card title="Asistencias" :padded="false">
+                        <div class="px-5 pb-3"><x-player-ranking :rows="$assisters" column="assists" unit="asist." /></div>
+                    </x-card>
+                </div>
+            @endif
+
+            @if($homeAway)
+                <div class="grid gap-3 sm:grid-cols-2">
+                    @foreach(['home' => 'Mejores de local', 'away' => 'Mejores de visitante'] as $side => $title)
+                        <x-card :title="$title" subtitle="Puntos por partido">
+                            @foreach($homeAway[$side] as $r)
+                                <div class="flex items-center gap-3 border-t border-zinc-100 py-2 text-sm first:border-0 first:pt-0 dark:border-zinc-800">
+                                    <a href="{{ route('teams.show', $r['team']) }}" class="flex min-w-0 flex-1 items-center gap-2 hover:underline">
+                                        <x-team-badge :team="$r['team']" size="sm" /><span class="truncate">{{ $r['team']->name }}</span>
+                                    </a>
+                                    <span class="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">{{ $r['won'] }}G {{ $r['drawn'] }}E {{ $r['lost'] }}P</span>
+                                    <span class="w-9 text-right font-semibold tabular-nums">{{ Fmt::dec($r['ppg'], 2) }}</span>
+                                </div>
+                            @endforeach
+                        </x-card>
+                    @endforeach
+                </div>
+            @endif
+        </div>
 
         <div class="space-y-3">
             @if($summary)

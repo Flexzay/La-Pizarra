@@ -90,7 +90,7 @@
                     $c = $lineup['colors'][$gk ? 'goalkeeper' : 'player'] ?? null;
                     $m = $marks[$p['id']] ?? [];
                 @endphp
-                <div class="absolute flex w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center" style="left: {{ $p['x'] }}%; top: {{ $p['y'] }}%">
+                <a href="{{ route('players.show', $p['id']) }}" class="group absolute flex w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center" style="left: {{ $p['x'] }}%; top: {{ $p['y'] }}%">
                     <div class="relative">
                         {{-- Foto con borde del color del equipo; si la foto no carga, queda el número --}}
                         <span class="relative flex size-10 items-center justify-center overflow-hidden rounded-full border-2 text-xs font-bold shadow"
@@ -117,10 +117,10 @@
                             </span>
                         @endisset
                     </div>
-                    <span class="mt-1 max-w-full truncate rounded px-1 text-[10px] leading-tight font-medium [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
+                    <span class="mt-1 max-w-full truncate rounded px-1 text-[10px] group-hover:underline leading-tight font-medium [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
                         <span class="opacity-70">{{ $p['number'] }}</span> {{ Fmt::shortName($p['name']) }}@if($p['captain']) <span class="opacity-75">(C)</span>@endif
                     </span>
-                </div>
+                </a>
             @endforeach
         @endforeach
     </div>

@@ -20,8 +20,10 @@ class TeamController extends Controller
         $last20 = $finished->take(20);
         $n = max(1, $last20->count());
 
-        // Liga principal del equipo (la de su último partido) para mostrar su posición
-        $league = $finished->first()?->league ?? League::find(Fixture::where($played)->value('league_id'));
+        // Liga principal del equipo: donde más partidos juega (no la Champions, que es más corta)
+        $mainLeagueId = $finished->countBy('league_id')->sortDesc()->keys()->first();
+        $league = $finished->firstWhere('league_id', $mainLeagueId)?->league
+            ?? League::find(Fixture::where($played)->value('league_id'));
         $row = $league ? $standings->forLeague($league)->firstWhere('team.id', $team->id) : null;
 
         return view('teams.show', [
@@ -38,6 +40,13 @@ class TeamController extends Controller
                 number_format($l, 1) => $last20->filter(fn ($f) => $f->home_goals + $f->away_goals > $l)->count() / $n,
             ]),
             'sample' => $last20->count(),
+            'goalsChart' => $finished->take(15)->reverse()->values()->map(fn (Fixture $f) => [
+                'for' => $f->goalsFor($team->id),
+                'against' => $f->goalsAgainst($team->id),
+                'label' => $f->letterFor($team->id),
+                'tip' => $f->localKickoff()->format('d/m/Y') . ' · ' . $f->league->name . "\n"
+                    . $f->homeTeam->name . ' ' . $f->home_goals . ' – ' . $f->away_goals . ' ' . $f->awayTeam->name,
+            ])->all(),
         ]);
     }
 }

@@ -8,7 +8,7 @@
         @endif
         <div>
             <h1 class="text-2xl font-semibold tracking-tight">{{ $league->name }}</h1>
-            <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ $league->country }} · Temporada {{ $league->season }}/{{ substr($league->season + 1, -2) }}</p>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ $league->countryName() }} · Temporada {{ $league->seasonLabel() }}</p>
         </div>
         <a href="{{ route('fixtures.index', ['liga' => $league->id]) }}"
            class="ml-auto hidden h-9 items-center rounded-lg border border-zinc-200 px-3.5 text-sm hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-800 sm:inline-flex">Ver partidos</a>

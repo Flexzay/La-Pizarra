@@ -19,7 +19,7 @@
                     <a href="{{ route('leagues.show', $league) }}" class="flex items-center gap-3 rounded-xl border border-zinc-200 bg-white p-3 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
                         @if($league->logo)<img src="{{ $league->logo }}" alt="" class="size-8 object-contain dark:rounded dark:bg-white dark:p-0.5">@endif
                         <span class="flex-1 text-sm font-medium">{{ $league->name }}</span>
-                        <span class="text-xs text-zinc-500">{{ $league->country }}</span>
+                        <span class="text-xs text-zinc-500">{{ $league->countryName() }}</span>
                     </a>
                 @endforeach
             </div>

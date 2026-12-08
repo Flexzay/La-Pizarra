@@ -55,7 +55,7 @@
         <section class="mb-8">
             <a href="{{ route('leagues.show', $league) }}" class="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
                 @if($league->logo)<img src="{{ $league->logo }}" alt="" class="size-4 object-contain dark:rounded-sm dark:bg-white dark:p-px">@endif
-                {{ $league->country }} · {{ $league->name }}
+                {{ $league->countryName() }} · {{ $league->name }}
                 <x-icon name="chevron-right" class="size-3.5" />
             </a>
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

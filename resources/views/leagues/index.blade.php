@@ -21,7 +21,7 @@
                         @endif
                         <div class="flex-1">
                             <p class="font-medium group-hover:underline">{{ $league->name }}</p>
-                            <p class="text-xs text-zinc-500 dark:text-zinc-400">{{ $league->country }} · Temporada {{ $league->season }}/{{ substr($league->season + 1, -2) }}</p>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400">{{ $league->countryName() }} · Temporada {{ $league->seasonLabel() }}</p>
                         </div>
                         <x-icon name="chevron-right" class="size-4 text-zinc-400" />
                     </div>

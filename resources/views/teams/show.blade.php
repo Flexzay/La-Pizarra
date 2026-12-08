@@ -38,6 +38,12 @@
         </div>
     @endif
 
+    @if(count($goalsChart) >= 3)
+        <x-card title="Goles partido a partido" :subtitle="'Últimos ' . count($goalsChart) . ' partidos'" class="mb-3">
+            <x-chart.goals-bars :games="$goalsChart" />
+        </x-card>
+    @endif
+
     <div class="grid gap-3 lg:grid-cols-3">
         <div class="space-y-3 lg:col-span-2">
             @if($upcoming->isNotEmpty())

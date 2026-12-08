@@ -72,6 +72,28 @@
             </x-card>
         </div>
 
+        {{-- Gráficas: evolución y honestidad de las probabilidades --}}
+        <div class="mt-3 grid gap-3 lg:grid-cols-2">
+            @if(count($byMonth) >= 2)
+                <x-card title="Aciertos mes a mes" subtitle="¿Quién gana? · % de aciertos">
+                    <x-chart.line :points="$byMonth" :min="0.2" :max="0.8" :ticks="[0.2, 0.4, 0.6, 0.8]"
+                                  :ref="['value' => 1 / 3, 'label' => 'Al azar 33%']" />
+                    <p class="mt-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                        Cada punto es un mes. Si la línea se mantiene por encima de la raya punteada, el modelo le gana al azar de forma constante, no por suerte de un mes.
+                    </p>
+                </x-card>
+            @endif
+
+            @if(count($calibration) >= 2)
+                <x-card title="¿Sus porcentajes son honestos?" subtitle="Confianza en el favorito">
+                    <x-chart.calibration :bins="$calibration" />
+                    <p class="mt-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                        Si el modelo dice 60%, el favorito debería ganar unas 6 de cada 10 veces. Cuando la barra llega cerca de la raya, sus porcentajes son confiables.
+                    </p>
+                </x-card>
+            @endif
+        </div>
+
         {{-- Goles y ambos marcan --}}
         <h2 class="mt-8 mb-3 text-sm font-semibold">Mercados de goles</h2>
         <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">

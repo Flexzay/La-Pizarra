@@ -4,7 +4,7 @@
     <option value="">Todas las ligas</option>
     @foreach($leagues as $league)
         <option value="{{ $league->id }}" @selected((int) $selected === $league->id)>
-            {{ $league->name }} {{ $league->season }}/{{ substr($league->season + 1, -2) }}
+            {{ $league->name }} {{ $league->seasonLabel() }}
         </option>
     @endforeach
 </select>

@@ -117,5 +117,32 @@
             </x-nav-link>
         @endforeach
     </nav>
+
+    {{-- Tooltip de las gráficas: cualquier elemento con data-tip="..." lo muestra al pasar el mouse o con el teclado --}}
+    <div id="chart-tip" role="tooltip" class="pointer-events-none fixed z-50 hidden max-w-60 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs whitespace-pre-line text-zinc-700 shadow-lg dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"></div>
+    <script>
+        (() => {
+            const tip = document.getElementById('chart-tip');
+            const place = (x, y) => {
+                const w = tip.offsetWidth, h = tip.offsetHeight;
+                tip.style.left = Math.min(Math.max(8, x - w / 2), innerWidth - w - 8) + 'px';
+                tip.style.top = (y - h - 12 < 8 ? y + 16 : y - h - 12) + 'px';
+            };
+            const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.classList.remove('hidden'); place(x, y); };
+            const hide = () => tip.classList.add('hidden');
+            document.addEventListener('pointermove', e => {
+                const el = e.target.closest?.('[data-tip]');
+                el ? show(el, e.clientX, e.clientY) : hide();
+            });
+            document.addEventListener('focusin', e => {
+                const el = e.target.closest?.('[data-tip]');
+                if (!el) return hide();
+                const r = el.getBoundingClientRect();
+                show(el, r.left + r.width / 2, r.top);
+            });
+            document.addEventListener('focusout', hide);
+            addEventListener('scroll', hide, { passive: true });
+        })();
+    </script>
 </body>
 </html>

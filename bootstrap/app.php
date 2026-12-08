@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Sin sesión -> a "Ingresar". Con sesión y en páginas de invitado -> a Partidos.
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo('/');
+
+        // En Vercel la web está detrás de un proxy: confiar en él para saber que la visita es https
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

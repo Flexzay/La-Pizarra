@@ -65,6 +65,10 @@ php artisan serve                         # abre http://localhost:8000
 
 Para probar sin clave de API puedes cargar datos de ejemplo con equipos inventados: `php artisan db:seed --class=DemoSeeder`.
 
+## Publicar en internet
+
+Se puede publicar gratis en **Vercel** (con Docker) y **Aiven** (MySQL). Paso a paso en [PUBLICAR.md](PUBLICAR.md).
+
 ## Comandos útiles
 
 | Comando | Qué hace |

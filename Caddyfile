@@ -1,0 +1,15 @@
+# Servidor web de la imagen: escucha en el puerto que da Vercel ($PORT) y manda todo a Laravel.
+# Vercel ya pone el https, así que aquí no hace falta.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:{$PORT:80} {
+	root * /app/public
+	encode zstd gzip
+	php_server {
+		try_files {path} index.php
+	}
+}

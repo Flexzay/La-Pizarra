@@ -50,6 +50,12 @@ class ApiFootball
         return $response->json('response') ?? [];
     }
 
+    /** Foto del jugador. Las imágenes no cuentan como peticiones del plan. */
+    public static function playerPhoto(int $playerId): string
+    {
+        return "https://media.api-sports.io/football/players/{$playerId}.png";
+    }
+
     private function counterKey(): string
     {
         return 'api-football:requests:' . now('UTC')->toDateString();

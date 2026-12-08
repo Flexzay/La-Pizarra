@@ -21,6 +21,9 @@
             @php $in = $cameIn[$p['id']] ?? null; @endphp
             <li class="flex items-center gap-3 border-t border-zinc-100 py-1.5 first:border-0 dark:border-zinc-800">
                 <span class="w-5 text-right text-xs text-zinc-400 tabular-nums">{{ $p['number'] }}</span>
+                <span @class(['size-7 shrink-0 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800', 'opacity-50' => ! $in])>
+                    <img src="{{ \App\Services\ApiFootball::playerPhoto($p['id']) }}" alt="" loading="lazy" class="size-full object-cover object-top" onerror="this.remove()">
+                </span>
                 <span @class(['min-w-0 flex-1 truncate', 'text-zinc-400 dark:text-zinc-500' => ! $in])>{{ $p['name'] }}</span>
                 @if($in)
                     <span class="flex items-center gap-0.5 text-xs text-emerald-700 tabular-nums dark:text-emerald-400">

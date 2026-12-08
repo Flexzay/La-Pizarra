@@ -92,8 +92,13 @@
                 @endphp
                 <div class="absolute flex w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center" style="left: {{ $p['x'] }}%; top: {{ $p['y'] }}%">
                     <div class="relative">
-                        <span class="flex size-8 items-center justify-center rounded-full border-2 border-white/90 text-xs font-bold shadow"
-                              style="background: {{ $c['bg'] ?? ($top ? '#ea580c' : '#18181b') }}; color: {{ $c['fg'] ?? '#fff' }}">{{ $p['number'] }}</span>
+                        {{-- Foto con borde del color del equipo; si la foto no carga, queda el número --}}
+                        <span class="relative flex size-10 items-center justify-center overflow-hidden rounded-full border-2 text-xs font-bold shadow"
+                              style="background: {{ $c['bg'] ?? ($top ? '#ea580c' : '#18181b') }}; color: {{ $c['fg'] ?? '#fff' }}; border-color: {{ $c['bg'] ?? '#fff' }}">
+                            {{ $p['number'] }}
+                            <img src="{{ \App\Services\ApiFootball::playerPhoto($p['id']) }}" alt="" loading="lazy"
+                                 class="absolute inset-0 size-full bg-zinc-200 object-cover object-top" onerror="this.remove()">
+                        </span>
 
                         @if($p['rating'])
                             <span class="absolute -top-1.5 -right-4 rounded px-1 text-[9px] font-bold tabular-nums {{ $ratingClass($p['rating']) }}">{{ number_format($p['rating'], 1) }}</span>
@@ -113,7 +118,7 @@
                         @endisset
                     </div>
                     <span class="mt-1 max-w-full truncate rounded px-1 text-[10px] leading-tight font-medium [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
-                        {{ Fmt::shortName($p['name']) }}@if($p['captain']) <span class="opacity-75">(C)</span>@endif
+                        <span class="opacity-70">{{ $p['number'] }}</span> {{ Fmt::shortName($p['name']) }}@if($p['captain']) <span class="opacity-75">(C)</span>@endif
                     </span>
                 </div>
             @endforeach
